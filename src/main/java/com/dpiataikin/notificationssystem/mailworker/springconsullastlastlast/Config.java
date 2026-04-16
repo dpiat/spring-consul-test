@@ -4,7 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-//@ConfigurationProperties(prefix = "app.client")
+@ConfigurationProperties(prefix = "app.client")
 public class Config {
     private Boolean enabled;
     private String name;

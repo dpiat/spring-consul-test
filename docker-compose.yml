@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  consul:
+    image: hashicorp/consul:1.22.6
+    container_name: consul
+    # -server          : режим сервера
+    # -bootstrap-expect=1: кластер из 1 ноды (без ожидания других серверов)
+    # -ui              : включить веб-интерфейс
+    # -client=0.0.0.0  : слушать все интерфейсы (чтобы был доступен с хоста)
+    command: agent -server -bootstrap-expect=1 -ui -client=0.0.0.0
+    ports:
+      - "8500:8500"        # HTTP API + Web UI
+      - "8600:8600/udp"    # DNS-интерфейс (опционально, но полезно)
+    volumes:
+      - consul_data:/consul/data  # персистентность данных
+    networks:
+      - consul_net
+
+volumes:
+  consul_data:
+
+networks:
+  consul_net:
+    driver: bridge
