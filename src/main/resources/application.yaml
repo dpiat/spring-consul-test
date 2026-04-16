@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: sample-app
+  config:
+    import: 'consul:'
+  cloud:
+    config:
+      ignoreInvalidFields: false
+    consul:
+      port: 8500
+      host: localhost
+      discovery:
+        instance-id: sample-app-i2
+
+app:
+  client:
+    name: "richard"
+    enabled: true
+
+server:
+  servlet:
+    context-path: /sample-app
